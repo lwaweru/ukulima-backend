@@ -1,0 +1,165 @@
+/* General Body Styling */
+html,body.auth-body {
+  background: url("Farm9.jpg") center center fixed;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding-top: 50px;
+  min-height: 100vh;
+  background-size: cover;
+  font-weight: bold;
+}
+
+/* Centered Container */
+.auth-container {
+  position: relative;
+  max-width: 420px;
+  margin: auto;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  z-index: 1;
+  background-color: rgba(13, 10, 10, 0.8); /* optional: light overlay for readability */
+}
+
+/* Blurred background image */
+.auth-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("Farm9.jpg") center center fixed;
+  border-style: groove;
+  border-color: #000000;
+  background-color: rgba(13, 10, 10, 0.8);
+   /* adjust blur level */
+  z-index: -1;
+}
+
+
+/* Headings */
+.auth-container h2 {
+  color: #0e5200;
+  font-weight: bold;
+  background: fixed;
+}
+
+/* Input Groups with Icons */
+.input-group-text {
+  background-color: #e8f5e9;
+  border: 1px solid #c8e6c9;
+  color: #388e3c;
+}
+
+.input-group input,
+.input-group select {
+  border-left: none;
+}
+
+/* Input Focus Effect */
+.form-control:focus,
+.form-select:focus {
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+  border-color: #4caf50;
+}
+
+/* Buttons */
+.btn-success {
+  background-color: #4caf50;
+  border: none;
+}
+
+.btn-success:hover {
+  background-color: #388e3c;
+}
+
+.btn-primary {
+  background-color: #1976d2;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #0d47a1;
+}
+
+.btn-outline-secondary {
+  border: none;
+}
+
+/* Password Toggle Button */
+.input-group .btn {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+/* Remember Me Checkbox */
+.form-check-input:checked {
+  background-color: #4caf50;
+  border-color: #4caf50;
+}
+
+.form-check-label {
+  font-size: 0.95rem;
+  color: #f9f9f9;
+}
+
+/* Links */
+a {
+  color: #2e7d32;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Small screen support */
+@media (max-width: 576px) {
+  .auth-container {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .btn {
+    font-size: 0.95rem;
+  }
+}
+/* Classification Guide Styling */
+.main-header {
+  background-color: #28a745; /* Bootstrap green */
+  color: rgb(14, 13, 13);
+  box-shadow: 0 2px 5px #0000001a;
+  border-radius: 8px;
+}
+
+.main-header h1 {
+  font-size: 1.8rem;
+  margin: 0;
+  font-weight: bold;
+}
+#Alreadyhve,
+#Donthve {
+  text-align: left;
+  color: #fdfafa;
+  font-size: 0.95rem;
+  margin-top: 1rem;
+}
+
+#Alreadyhve a,
+#Donthve a {
+  margin-left: 8px;
+  font-weight: 500;
+  color: #2e7d32;
+  text-decoration: none;
+}
+
+#Alreadyhve a:hover,
+#Donthve a:hover {
+  text-decoration: underline;
+}

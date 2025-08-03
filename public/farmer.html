@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Farmer Dashboard | Ukulima</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background: url("Farm11.jpg") center center fixed no-repeat, linear-gradient(to bottom right, #c8e6c9, #f1f8e9);
+      font-family: 'Segoe UI', sans-serif;
+      background-size: cover;
+    }
+    .navbar {
+      background-color: #2e7d32;
+    }
+    .navbar-brand, .nav-link {
+      color: #fff !important;
+    }
+    .dashboard-card {
+      border-radius: 15px;
+      background-color: #ffffffdd;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .dashboard-card:hover {
+      transform: scale(1.02);
+    }
+    .dashboard-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg px-4">
+    <span class="navbar-brand"><i class="fa fa-tractor"></i> Farmer Dashboard</span>
+    <button class="btn btn-light ms-auto" onclick="logout()"><i class="fa fa-sign-out-alt"></i> Logout</button>
+  </nav>
+
+  <div class="container mt-4">
+    <div class="row g-4 text-center">
+
+      <div class="col-md-4">
+        <div class="p-3 dashboard-card">
+          <img src="images/Cassava.jpg" alt="Add Produce">
+          <h5 class="mt-3"><i class="fa fa-plus-circle"></i> Add Produce</h5>
+          <button class="btn btn-success mt-2" onclick="location.href='addProduce.html'">Add New</button>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="p-3 dashboard-card">
+          <img src="images/Farm1.jpg" alt="Listings">
+          <h5 class="mt-3"><i class="fa fa-boxes"></i> My Listings</h5>
+          <button class="btn btn-outline-success mt-2" onclick="location.href='listings.html'">View</button>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="p-3 dashboard-card">
+          <img src="images/Farm3.jpg" alt="Reports">
+          <h5 class="mt-3"><i class="fa fa-chart-line"></i> Sales Report</h5>
+          <button class="btn btn-outline-secondary mt-2" onclick="location.href='salesReport.html'">View</button>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="p-3 dashboard-card">
+          <img src="images/Farm7.jpg" alt="Notifications">
+          <h5 class="mt-3"><i class="fa fa-bell"></i> Notifications</h5>
+          <button class="btn btn-outline-warning mt-2" onclick="location.href='Notifications.html'">View</button>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="p-3 dashboard-card">
+          <img src="Farm10.jpg" alt="Sales">
+          <h5 class="mt-3"><i class="fa fa-money-bill"></i> Make Sale</h5>
+          <button class="btn btn-outline-primary mt-2" onclick="location.href='sales.html'">View</button>
+        </div>
+      </div>
+
+      <!-- ✅ New Orders Section -->
+      <div class="col-md-4">
+        <div class="p-3 dashboard-card">
+          <img src="Farm11.jpg" alt="Orders">
+          <h5 class="mt-3"><i class="fa fa-shopping-cart"></i> Orders</h5>
+          <button class="btn btn-outline-dark mt-2" onclick="location.href='orders.html'">View</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="farmer.js"></script>
+</body>
+</html>

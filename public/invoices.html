@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Invoices | Ukulima Admin</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #0a3d62;
+      color: white;
+      padding: 1rem 2rem;
+    }
+    .container {
+      padding: 2rem;
+    }
+    .btn-back {
+      background-color: #0a3d62;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-bottom: 1rem;
+    }
+    table {
+      width: 100%;
+      background-color: #fff;
+      border-collapse: collapse;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 1rem;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+    th {
+      background-color: #1e90ff;
+      color: white;
+    }
+    button {
+      padding: 6px 12px;
+      margin: 0 2px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .receipt-btn {
+      background-color: green;
+      color: white;
+    }
+    .create-invoice-form {
+      background: #fff;
+      padding: 1rem;
+      margin-bottom: 2rem;
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .create-invoice-form input, .create-invoice-form select {
+      padding: 8px;
+      margin: 8px 0;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .create-invoice-form button {
+      background-color: #1e90ff;
+      color: white;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Manage Sales & Receipts</h1>
+</header>
+
+<div class="container">
+  <button class="btn-back" onclick="location.href='Admin.html'">🔙 Back to Dashboard</button>
+
+  <!-- New Invoice Form -->
+  <div class="create-invoice-form">
+    <h3>Create New Invoice</h3>
+    <select id="orderSelect">
+      <option value="">-- Select Pending Order --</option>
+    </select>
+    <button onclick="createInvoice()">➕ Generate Invoice</button>
+  </div>
+
+  <!-- Invoices Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>Invoice ID</th>
+        <th>Order</th>
+        <th>Total</th>
+        <th>Issued To</th>
+        <th>Date</th>
+        <th>Receipt</th>
+      </tr>
+    </thead>
+    <tbody id="invoiceTableBody">
+      <!-- Fetched rows go here -->
+    </tbody>
+  </table>
+</div>
+<script src="invoices.js"></script>
+</body>
+</html>

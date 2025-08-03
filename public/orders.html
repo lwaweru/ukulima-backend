@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Orders | Ukulima Farm Market</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: url("Farm11.jpg") center center fixed;
+      background-size: cover;
+      background-repeat: no-repeat;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #0a3d62;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: #fff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .back-btn, .logout-btn {
+      padding: 8px 16px;
+      font-size: 14px;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: all 0.2s ease-in-out;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .back-btn {
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+    }
+
+    .back-btn:hover {
+      background-color: #1b5e20;
+    }
+
+    .logout-btn {
+      background-color: #c62828;
+      color: white;
+      border: none;
+    }
+
+    .logout-btn:hover {
+      background-color: #b71c1c;
+    }
+
+    .container {
+      padding: 2rem;
+    }
+
+    table {
+      width: 100%;
+      background-color: #fff;
+      border-collapse: collapse;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 1rem;
+      border-bottom: 1px solid #ccc;
+      text-align: left;
+    }
+
+    th {
+      background-color: #1e90ff;
+      color: white;
+    }
+
+    button {
+      padding: 6px 12px;
+      margin: 0 2px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .edit-btn {
+      background-color: #ffc107;
+      color: #000;
+    }
+
+    .delete-btn {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    select {
+      padding: 6px;
+      border-radius: 4px;
+    }
+
+    .status-select {
+      font-weight: bold;
+      color: #0a3d62;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Manage Orders</h1>
+  </header>
+
+  <div class="action-bar">
+    <button class="back-btn" onclick="goBackToDashboard()">
+      <i class="fa fa-arrow-left"></i> Back to Dashboard
+    </button>
+    <button class="logout-btn" onclick="logout()">
+      <i class="fa fa-sign-out-alt"></i> Logout
+    </button>
+  </div>
+
+  <div class="container">
+    <table>
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Phone</th>
+          <th>Status</th>
+          <th>Total</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="ordersTable">
+        <!-- Orders loaded here dynamically -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    function goBackToDashboard() {
+      const user = JSON.parse(localStorage.getItem("user"));
+      if (!user || !user.role) {
+        alert("User role not found.");
+        return;
+      }
+
+      switch (user.role) {
+        case "admin":
+          window.location.href = "admin.html";
+          break;
+        case "farmer":
+          window.location.href = "farmer.html";
+          break;
+        case "customer":
+          window.location.href = "customerDashboard.html";
+          break;
+        default:
+          alert("Unrecognized user role.");
+      }
+    }
+
+    function logout() {
+      localStorage.clear();
+      alert("✅ Logging out...");
+      window.location.href = "signin.html";
+    }
+  </script>
+  <script src="orders.js"></script>
+
+</body>
+</html>

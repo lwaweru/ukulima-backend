@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Listings | Ukulima</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background: url("Farm11.jpg") center center fixed;
+      background-size: cover;
+      background-repeat: no-repeat;
+      font-family: 'Segoe UI', sans-serif;
+      backdrop-filter: brightness(0.95);
+    }
+
+    h3 {
+      color: #2e7d32;
+      text-shadow: 1px 1px #e0f2f1;
+    }
+
+    .listing-card {
+      background-color: #fff8e1;
+      border-radius: 20px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      border: 2px solid #e0e0e0;
+    }
+
+    .listing-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .listing-body {
+      padding: 1.25rem;
+    }
+
+    .listing-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #2e7d32;
+      margin-bottom: 0.5rem;
+    }
+
+    .listing-details {
+      font-size: 0.95rem;
+      color: #4e4e4e;
+      margin-bottom: 0.25rem;
+    }
+
+    .no-listings {
+      text-align: center;
+      color: #777;
+      font-style: italic;
+      margin-top: 2rem;
+    }
+
+    .category-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      color: #fff;
+      position: absolute;
+      top: 10px;
+      left: 10px;
+    }
+
+    .category-1 { background-color: #8bc34a; }   /* Grains */
+    .category-2 { background-color: #ff9800; }   /* Fruits & Vegetables */
+    .category-3 { background-color: #fbc02d; }   /* Honey & Beekeeping */
+    .category-4 { background-color: #795548; }   /* Livestock */
+    .category-5 { background-color: #ff5722; }   /* Dairy */
+    .category-6 { background-color: #4db6ac; }   /* Herbs & Medicinal */
+    .category-7 { background-color: #03a9f4; }   /* Fishery */
+    .category-8 { background-color: #9c27b0; }   /* Poultry */
+    .category-9 { background-color: #607d8b; }   /* Legumes */
+    .category-10 { background-color: #ab47bc; }  /* Spices */
+    .category-11 { background-color: #f06292; }  /* Eggs */
+    .category-12 { background-color: #6d4c41; }  /* Nuts & Seeds */
+    .category-13 { background-color: #26a69a; }  /* Flowers */
+    .category-14 { background-color: #a1887f; }  /* Tubers */
+
+    @media (max-width: 576px) {
+      .listing-title {
+        font-size: 1.1rem;
+      }
+
+      .listing-details {
+        font-size: 0.9rem;
+      }
+
+      .category-badge {
+        font-size: 0.7rem;
+        padding: 3px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container mt-5">
+    <h3 class="text-center mb-4"><i class="fa fa-boxes"></i> My Produce Listings</h3>
+
+    <div id="listingContainer" class="row g-4">
+      <!-- Listings will be inserted here dynamically -->
+      <!-- Example of a listing card (for your JS rendering reference):
+      <div class="col-md-4">
+        <div class="listing-card position-relative">
+          <span class="category-badge category-2">Fruits & Vegetables</span>
+          <div class="listing-body">
+            <div class="listing-title">Tomatoes</div>
+            <div class="listing-details">Quantity: 50 kg</div>
+            <div class="listing-details">Price: KES 100</div>
+            <div class="listing-details">Listed: July 29, 2025</div>
+          </div>
+        </div>
+      </div>
+      -->
+    </div>
+
+    <div id="noListings" class="no-listings d-none">
+      <i class="fa fa-seedling fa-2x mb-2"></i><br>
+      No listings available. Add your first product to get started!
+    </div>
+  </div>
+
+  <script src="listings.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Make Sale | Ukulima</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background: url("Farm11.jpg") center center fixed, linear-gradient(to bottom right, #e8f5e9, #f1f8e9);
+      background-size: cover;
+      background-repeat: no-repeat;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    header {
+      background-color: #2e7d32;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    section {
+      margin-top: 30px;
+    }
+
+    .form-section, .invoice-section, .orders-section {
+      background: url("Farm11.jpg") center center fixed;
+      background-repeat: no-repeat;
+      background-size: cover;
+      font-weight: bold;
+      border-style: groove;
+      border-color: black;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .receipt-section {
+      background-color: #fffaf0;
+      font-family: 'Courier New', Courier, monospace;
+      padding: 20px 30px;
+      max-width: 400px;
+      margin: 0 auto;
+      border: 1px dashed #999;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      line-height: 1.5;
+    }
+
+    .receipt-section h4.section-title {
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: bold;
+      font-size: 18px;
+      text-align: center;
+      border-bottom: 1px dashed #ccc;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .receipt-section p {
+      margin: 4px 0;
+      font-size: 15px;
+    }
+
+    .btn-success {
+      width: 100%;
+    }
+
+    .btn-outline-primary {
+      margin-top: 20px;
+    }
+
+    .section-title {
+      margin-bottom: 25px;
+      color: #2e7d32;
+      border-bottom: 2px solid #c8e6c9;
+      padding-bottom: 5px;
+    }
+
+    table th {
+      background-color: #f0f4c3;
+    }
+
+    @media (max-width: 576px) {
+      .btn-success {
+        font-size: 14px;
+      }
+
+      .receipt-section {
+        padding: 15px;
+        width: 100%;
+      }
+    }
+    .top-bar {
+  background-color: #f8f9fa;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  padding: 10px 30px;
+  margin-bottom: 10px;
+}
+
+.top-bar button {
+  font-weight: 500;
+  font-size: 15px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: all 0.2s ease-in-out;
+}
+
+.top-bar .btn-outline-success {
+  color: #2e7d32;
+  border: 1px solid #2e7d32;
+}
+
+.top-bar .btn-outline-success:hover {
+  background-color: #2e7d32;
+  color: white;
+}
+
+.top-bar .btn-outline-danger {
+  color: #c62828;
+  border: 1px solid #c62828;
+}
+
+.top-bar .btn-outline-danger:hover {
+  background-color: #c62828;
+  color: white;
+}
+
+  </style>
+</head>
+<body>
+  <!-- ✅ NEW Top Bar -->
+  <div class="top-bar d-flex justify-content-between align-items-center">
+  <button class="btn btn-outline-success" onclick="goBackToDashboard()">
+    <i class="fa fa-arrow-left"></i> Back to Dashboard
+  </button>
+  <button class="btn btn-outline-danger" onclick="logout()">
+    <i class="fa fa-sign-out-alt"></i> Logout
+  </button>
+</div>
+
+
+  <header>
+    <h2><i class="fa fa-money-bill-wave"></i> Record a Sale</h2>
+  </header>
+
+  <main class="container">
+    <!-- Sale Form Section -->
+    <section class="form-section">
+      <h4 class="section-title">New Sale</h4>
+      <form id="saleForm">
+        <input type="hidden" id="orderId" />
+        <div class="mb-3">
+          <label for="product" class="form-label">Product Name</label>
+          <input type="text" class="form-control" id="product" placeholder="e.g. Tomatoes" required>
+        </div>
+        <div class="mb-3">
+          <label for="quantity" class="form-label">Quantity (kg)</label>
+          <input type="number" class="form-control" id="quantity" placeholder="e.g. 25" required>
+        </div>
+        <div class="mb-3">
+          <label for="price" class="form-label">Price per Kg (KES)</label>
+          <input type="number" class="form-control" id="price" placeholder="e.g. 50" required>
+        </div>
+        <div class="mb-3">
+          <label for="buyer" class="form-label">Buyer Name</label>
+          <input type="text" class="form-control" id="buyer" placeholder="e.g. John Doe" required>
+        </div>
+        <button type="submit" class="btn btn-success">Complete Sale</button>
+      </form>
+    </section>
+
+    <!-- Receipt Section -->
+    <section id="receiptContainer" class="receipt-section d-none mt-5">
+      <h4 class="section-title">Sale Receipt</h4>
+      <p>Product: <span id="rProduct"></span></p>
+      <p>Quantity: <span id="rQuantity"></span> kg</p>
+      <p>Price/Kg: KES <span id="rPrice"></span></p>
+      <p>Total: KES <span id="rTotal"></span></p>
+      <p>Buyer: <span id="rBuyer"></span></p>
+      <p>Date: <span id="rDate"></span></p>
+      <hr>
+      <p style="text-align:center;">Thank you for shopping with Ukulima Online Farm Market!</p>
+      <button class="btn btn-outline-primary" onclick="downloadReceipt()">Download Receipt</button>
+    </section>
+
+    <!-- Orders Section -->
+    <section class="orders-section mt-5">
+      <h4 class="section-title">All Orders</h4>
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Total (KES)</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="orderTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Invoice Section -->
+    <!-- Invoice Section -->
+<section class="invoice-section mt-5">
+  <h4 class="section-title">Recent Invoices</h4>
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Invoice ID</th>
+          <th>Order ID</th>
+          <th>Issued To</th>
+          <th>Total (KES)</th>
+          <th>Issued At</th>
+          <th>Actions</th> <!-- ✅ New Column -->
+        </tr>
+      </thead>
+      <tbody id="invoiceTableBody"></tbody>
+    </table>
+  </div>
+</section>
+
+  </main>
+
+  <script src="sales.js"></script>
+</body>
+</html>

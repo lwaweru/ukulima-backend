@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ukulima Market</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background-color: #fffde7;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .navbar {
+      background-color: #f57f17;
+    }
+    .navbar-brand {
+      color: white !important;
+      font-weight: bold;
+    }
+    .btn-logout {
+      background-color: #fff;
+      color: #f57f17;
+    }
+    .card {
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+    .product-img {
+      height: 200px;
+      object-fit: cover;
+    }
+    .card-title {
+      font-weight: 600;
+    }
+    .price-tag {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #388e3c;
+    }
+    .card-text i {
+      color: #f57f17;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🔸 Top Navigation -->
+  <nav class="navbar navbar-light px-4 d-flex justify-content-between">
+    <span class="navbar-brand"><i class="fa fa-shopping-basket"></i> Ukulima Farm Market</span>
+    <button class="btn btn-logout" onclick="logout()"><i class="fa fa-sign-out-alt"></i> Logout</button>
+  </nav>
+
+  <!-- 🔸 Search Bar -->
+<div class="container mt-4">
+  <div class="input-group mb-3">
+    <input type="text" id="searchInput" class="form-control" placeholder="Search by name or category...">
+    <button class="btn btn-primary" type="button" id="searchButton"><i class="fa fa-search"></i> Search</button>
+  </div>
+</div>
+
+  <!-- 🔸 Product Listing -->
+  <div class="container mt-4">
+    <div class="row" id="productList">
+      <!-- Products dynamically inserted here -->
+    </div>
+  </div>
+
+  <!-- 🔸 Order Modal -->
+  <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="orderForm">
+          <div class="modal-header">
+            <h5 class="modal-title" id="orderModalLabel">Order Produce</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="produceId" />
+            <div class="mb-3">
+              <label for="modalProduceName" class="form-label">Produce</label>
+              <input type="text" class="form-control" id="modalProduceName" disabled />
+            </div>
+            <div class="mb-3">
+              <label for="modalUnitPrice" class="form-label">Price per Unit</label>
+              <input type="text" class="form-control" id="modalUnitPrice" disabled />
+            </div>
+            <div class="mb-3">
+              <label for="orderQuantity" class="form-label">Quantity</label>
+              <input type="number" class="form-control" id="orderQuantity" min="1" required />
+            </div>
+            <div class="mb-3">
+              <label for="totalPrice" class="form-label">Total Price</label>
+              <input type="text" class="form-control" id="totalPrice" disabled />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success w-100">Confirm Order</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔸 Order History & Invoices -->
+  <div class="container mt-5">
+    <h4>Your Orders</h4>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Total Amount</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="orderHistoryList">
+        <!-- Invoice alerts and orders inserted here -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 🔸 Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="customerDashboard.js"></script>
+</body>
+</html>

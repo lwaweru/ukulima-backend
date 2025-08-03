@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manage Users | Ukulima Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: url('Farm10.jpg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+    }
+
+    .overlay {
+      background: url('Farm10.jpg') no-repeat center center fixed;
+      background-size: cover;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    header {
+      background-color: #14532d;
+      color: white;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .form-container {
+      
+      background-color: #9db18f;
+      background-size: cover;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      margin-bottom: 2rem;
+    }
+
+    .form-container h3 {
+      color: #14532d;
+      margin-bottom: 1rem;
+    }
+
+    .form-container input,
+    .form-container select {
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .form-container button {
+      background-color: #1e90ff;
+      color: white;
+      padding: 10px 16px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    .form-container button:hover {
+      background-color: #187bcd;
+    }
+
+    .nav-btn {
+      background-color: #0a3d62;
+      color: white;
+      padding: 10px 16px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 500;
+      margin-bottom: 2rem;
+    }
+
+    .nav-btn:hover {
+      background-color: #062c4d;
+    }
+
+    .search-bar {
+      margin-bottom: 1.5rem;
+    }
+
+    .search-bar input {
+      padding: 0.7rem;
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #f1ffe7;
+      background-size: cover;
+      color: rgb(7, 56, 1);
+      font-weight: bold;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+
+    th, td {
+      padding: 1rem;
+      border-bottom: 1px solid #e1e4e8;
+      text-align: left;
+    }
+
+    th {
+      background-color: #0a3d62;
+      color: white;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .btn-action {
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      margin: 2px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .edit-btn {
+      background-color: #f0ad4e;
+      color: white;
+    }
+
+    .edit-btn:hover {
+      background-color: #ec9c28;
+    }
+
+    .delete-btn {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    .delete-btn:hover {
+      background-color: #c82333;
+    }
+
+    .status-btn {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .status-btn:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <header>
+      <h1><i class="fa fa-users-cog me-2"></i>Manage Users</h1>
+    </header>
+
+    <div class="container">
+      <button class="nav-btn" onclick="location.href='Admin.html'"><i class="fa fa-arrow-left me-1"></i> Back to Dashboard</button>
+
+      <!-- Add User Form -->
+      <div class="form-container">
+        <h3><i class="fa fa-user-plus me-2"></i>Add New Customer</h3>
+        <input type="text" id="newName" placeholder="Full Name" required />
+        <input type="email" id="newEmail" placeholder="Email Address" required />
+        <input type="text" id="newPhone" placeholder="Phone Number" />
+        <input type="text" id="newLocation" placeholder="Location" />
+        <input type="password" id="newPassword" placeholder="Password (min 8 chars)" />
+        <select id="newRole">
+          <option value="customer">Customer</option>
+          <option value="farmer">Farmer</option>
+          <option value="admin">Admin</option>
+        </select>
+        <button onclick="addUser()"><i class="fa fa-plus-circle me-1"></i> Add User</button>
+      </div>
+
+      <!-- Search Users -->
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="🔍 Search by name, email, or role..." onkeyup="filterUsers()" />
+      </div>
+
+      <!-- Users Table -->
+      <table>
+        <thead>
+          <tr>
+            <th><i class="fa fa-user"></i> Name</th>
+            <th><i class="fa fa-envelope"></i> Email</th>
+            <th><i class="fa fa-user-tag"></i> Role</th>
+            <th><i class="fa fa-toggle-on"></i> Status</th>
+            <th><i class="fa fa-cogs"></i> Actions</th>
+          </tr>
+        </thead>
+        <tbody id="userTable">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="manageUsers.js"></script>
+  <script>
+    function filterUsers() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const rows = document.querySelectorAll("#userTable tr");
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(input) ? "" : "none";
+      });
+    }
+  </script>
+</body>
+</html>
