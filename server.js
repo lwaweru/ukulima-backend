@@ -530,13 +530,52 @@ app.get("/api/farmer-notifications/:farmerId", (req, res) => {
     "SELECT * FROM farmer_notifications WHERE farmer_id = ? ORDER BY created_at DESC",
     [farmerId],
     (err, results) => {
-      if (err) return res.status(500).json({ message: "Error fetching notifications." });
+      if (err) {
+        console.error("Error fetching notifications:", err);
+        return res.status(500).json({ message: "Error fetching notifications." });
+      }
       res.json(results);
     }
   );
 });
 
+// 2. POST: Add a new notification (admin or system-generated)
+app.post("/api/farmer-notifications", (req, res) => {
+  const { farmer_id, message } = req.body;
 
+  if (!farmer_id || !message) {
+    return res.status(400).json({ message: "Farmer ID and message are required." });
+  }
+
+  db.query(
+    "INSERT INTO farmer_notifications (farmer_id, message) VALUES (?, ?)",
+    [farmer_id, message],
+    (err, result) => {
+      if (err) {
+        console.error("Error inserting notification:", err);
+        return res.status(500).json({ message: "Failed to send notification." });
+      }
+      res.status(201).json({ message: "Notification sent successfully.", notification_id: result.insertId });
+    }
+  );
+});
+
+// 3. DELETE: Delete a specific notification (optional)
+app.delete("/api/farmer-notifications/:notificationId", (req, res) => {
+  const { notificationId } = req.params;
+
+  db.query(
+    "DELETE FROM farmer_notifications WHERE notification_id = ?",
+    [notificationId],
+    (err, result) => {
+      if (err) {
+        console.error("Error deleting notification:", err);
+        return res.status(500).json({ message: "Failed to delete notification." });
+      }
+      res.json({ message: "Notification deleted successfully." });
+    }
+  );
+});
 
 // ✅ Add Payment
 app.post("/api/payments", (req, res) => {
@@ -573,7 +612,17 @@ app.post("/api/receipts", (req, res) => {
 });
 
 app.get("/api/users", (req, res) => {
-  db.query("SELECT user_id, name, email, role, phone, location, status, created_at FROM users", (err, results) => {
+  const { role } = req.query;
+
+  let sql = "SELECT user_id, name, email, role, phone, location, status, created_at FROM users";
+  let params = [];
+
+  if (role) {
+    sql += " WHERE role = ?";
+    params.push(role);
+  }
+
+  db.query(sql, params, (err, results) => {
     if (err) {
       console.error("Users fetch error:", err);
       return res.status(500).json({ message: "Failed to retrieve users." });
@@ -581,6 +630,31 @@ app.get("/api/users", (req, res) => {
     res.json(results);
   });
 });
+
+// Get user by ID
+app.get("/api/users/:id", (req, res) => {
+  const { id } = req.params;
+  db.query("SELECT * FROM users WHERE user_id = ?", [id], (err, results) => {
+    if (err) return res.status(500).json({ error: "Server error" });
+    if (results.length === 0) return res.status(404).json({ error: "User not found" });
+    res.json(results[0]);
+  });
+});
+
+// Update user
+app.put("/api/users/:id", (req, res) => {
+  const { id } = req.params;
+  const { name, email, phone, location, role } = req.body;
+  db.query(
+    "UPDATE users SET name = ?, email = ?, phone = ?, location = ?, role = ? WHERE user_id = ?",
+    [name, email, phone, location, role, id],
+    (err) => {
+      if (err) return res.status(500).json({ error: "Failed to update" });
+      res.json({ message: "User updated" });
+    }
+  );
+});
+
 
 app.get("/api/orders", (req, res) => {
   const user_id = req.query.user_id;
@@ -730,6 +804,56 @@ app.get("/api/reports/admin", (req, res) => {
   });
 });
 
+app.get("/api/farmer-notifications/:farmerId/unread-count", (req, res) => {
+  const { farmerId } = req.params;
+
+  db.query(
+    "SELECT COUNT(*) AS count FROM farmer_notifications WHERE farmer_id = ? AND `read` = 0",
+    [farmerId],
+    (err, results) => {
+      if (err) {
+        console.error("Error counting unread notifications:", err);
+        return res.status(500).json({ message: "Error counting unread notifications." });
+      }
+      res.json({ count: results[0].count });
+    }
+  );
+});
+
+
+app.get("/api/admin/farmer-notifications", (req, res) => {
+  db.query(
+    `SELECT fn.*, u.name AS farmer_name
+     FROM farmer_notifications fn
+     JOIN users u ON fn.farmer_id = u.user_id
+     ORDER BY fn.created_at DESC`,
+    (err, results) => {
+      if (err) {
+        console.error("Error fetching all notifications:", err);
+        return res.status(500).json({ message: "Error fetching notifications." });
+      }
+      res.json(results);
+    }
+  );
+});
+
+app.put("/api/farmer-notifications/:notificationId/read", (req, res) => {
+  const { notificationId } = req.params;
+
+  db.query(
+    "UPDATE farmer_notifications SET `read` = 1 WHERE notification_id = ?",
+    [notificationId],
+    (err) => {
+      if (err) {
+        console.error("Error marking notification as read:", err);
+        return res.status(500).json({ message: "Failed to mark notification as read." });
+      }
+      res.json({ message: "Notification marked as read." });
+    }
+  );
+});
+
+
 app.get("/api/reports/farmer/:farmer_id", (req, res) => {
   const farmerId = req.params.farmer_id;
 
@@ -752,6 +876,26 @@ app.get("/api/reports/farmer/:farmer_id", (req, res) => {
     res.json(results);
   });
 });
+
+app.get("/api/customer-notifications/:userId", (req, res) => {
+  const userId = req.params.userId;
+
+  const query = `
+    SELECT notification_id, message, created_at
+    FROM farmer_notifications
+    WHERE farmer_id = ?
+    ORDER BY created_at DESC
+  `;
+
+  db.query(query, [userId], (err, results) => {
+    if (err) {
+      console.error("Notification fetch error:", err);
+      return res.status(500).json({ message: "Failed to retrieve notifications." });
+    }
+    res.json(results);
+  });
+});
+
 
 // ✅ Admin: Delete User
 app.delete("/api/users/:id", (req, res) => {

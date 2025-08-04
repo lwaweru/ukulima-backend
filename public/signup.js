@@ -31,7 +31,8 @@ document.getElementById("signupForm").addEventListener("submit", async function 
 
     const result = await res.json();
     if (res.ok) {
-      alert(result.message || "✅Account created successfully!");
+      alert("✅ Account created successfully!\nYou can now log in.");
+
       window.location.href = "signin.html";
     } else {
       alert(result.message || "Signup failed.");

@@ -2,8 +2,11 @@
 window.addEventListener("DOMContentLoaded", () => {
   const savedEmail = localStorage.getItem("rememberedEmail");
   if (savedEmail) {
-    document.querySelector('input[name="email"]').value = savedEmail;
-    document.getElementById("rememberMe").checked = true;
+    const emailInput = document.querySelector('input[name="email"]');
+    const rememberCheckbox = document.getElementById("rememberMe");
+
+    if (emailInput) emailInput.value = savedEmail;
+    if (rememberCheckbox) rememberCheckbox.checked = true;
   }
 });
 
@@ -13,7 +16,7 @@ document.getElementById("loginForm").addEventListener("submit", async function (
   const form = e.target;
   const email = form.email.value.trim();
   const password = form.password.value.trim();
-  const remember = document.getElementById("rememberMe").checked;
+  const remember = document.getElementById("rememberMe")?.checked;
 
   // Save or clear email based on rememberMe checkbox
   if (remember) {
@@ -33,15 +36,12 @@ document.getElementById("loginForm").addEventListener("submit", async function (
 
     const result = await res.json();
 
-    // Check if response is OK and contains user and role
     if (res.ok && result.user && result.user.role) {
       alert("✅ Login successful!");
 
-      // Save token and user details in localStorage
       localStorage.setItem("token", result.token);
       localStorage.setItem("user", JSON.stringify(result.user));
 
-      // Redirect based on role
       const role = result.user.role.toLowerCase();
 
       if (role === "admin") {
@@ -49,7 +49,7 @@ document.getElementById("loginForm").addEventListener("submit", async function (
       } else if (role === "farmer") {
         window.location.href = "farmer.html";
       } else {
-        window.location.href = "customerDashboard.html"; // correct for customers
+        window.location.href = "customerDashboard.html";
       }
     } else {
       alert(result.message || "❌ Invalid email or password.");

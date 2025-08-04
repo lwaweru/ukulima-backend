@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Send Notification | Ukulima Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #e9f5ec;
+    }
+
+    .navbar {
+      background: #28a745;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .navbar h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .navbar .actions .btn {
+      margin-left: 1rem;
+      background: white;
+      color: #28a745;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    .navbar .actions .btn:hover {
+      background: #e1f3e6;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 3rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      margin-bottom: 1.5rem;
+      color: #28a745;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    select, textarea {
+      width: 100%;
+      padding: 0.7rem;
+      margin-bottom: 1.5rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      background-color: #fafafa;
+    }
+
+    button[type="submit"] {
+      background: #28a745;
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      display: block;
+      margin: 0 auto;
+    }
+
+    button[type="submit"]:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <h1>Send Notification</h1>
+    <div class="actions">
+      <button class="btn" onclick="goToDashboard()">Back to Dashboard</button>
+      <button class="btn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2>Notify a User</h2>
+
+    <label for="roleFilter">Filter by Role:</label>
+    <select id="roleFilter" onchange="fetchUsers()">
+      <option value="farmer">All Farmers</option>
+      <option value="customer">All Customers</option>
+      <option value="admin">All Admins</option>
+    </select>
+
+    <form id="notifyForm">
+      <label for="userSelect">Select User:</label>
+      <select id="userSelect" required>
+        <option value="">-- Select User --</option>
+      </select>
+
+      <label for="notificationMessage">Message:</label>
+      <textarea id="notificationMessage" rows="5" placeholder="Enter your message here..." required></textarea>
+
+      <button type="submit">Send Notification</button>
+    </form>
+  </div>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem("user"));
+    const USERS_API = "http://localhost:3000/api/users";
+    const NOTIFY_API = "http://localhost:3000/api/farmer-notifications";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!user || user.role !== "admin") {
+        alert("Access denied. Admins only.");
+        window.location.href = "signin.html";
+        return;
+      }
+      fetchUsers();
+    });
+
+    function fetchUsers() {
+      const role = document.getElementById("roleFilter").value;
+      fetch(`${USERS_API}?role=${encodeURIComponent(role)}`)
+        .then(res => {
+          if (!res.ok) throw new Error("Failed to fetch users.");
+          return res.json();
+        })
+        .then(data => {
+          const select = document.getElementById("userSelect");
+          select.innerHTML = '<option value="">-- Select User --</option>';
+          data.forEach(u => {
+            const option = document.createElement("option");
+            option.value = u.user_id;
+            option.textContent = `${u.name} (${u.email})`;
+            select.appendChild(option);
+          });
+        })
+        .catch(err => {
+          console.error("Error fetching users by role:", err);
+          alert("Could not fetch filtered users. Please check your network or server.");
+        });
+    }
+
+    document.getElementById("notifyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const farmer_id = document.getElementById("userSelect").value;
+      const message = document.getElementById("notificationMessage").value.trim();
+
+      if (!farmer_id || !message) {
+        alert("Please select a user and enter a message.");
+        return;
+      }
+
+      try {
+        const res = await fetch(NOTIFY_API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ farmer_id, message })
+        });
+        const data = await res.json();
+        alert(data.message);
+        document.getElementById("notifyForm").reset();
+      } catch (error) {
+        console.error("Error sending notification:", error);
+        alert("Failed to send notification.");
+      }
+    });
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = "signin.html";
+    }
+
+    function goToDashboard() {
+      window.location.href = "Admin.html";
+    }
+  </script>
+
+</body>
+</html>

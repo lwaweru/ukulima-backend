@@ -73,3 +73,9 @@ document.getElementById("addProduceForm").addEventListener("submit", async funct
     alert("Network or server error.");
   }
 });
+
+function logout() {
+    localStorage.clear();
+    alert("✅Farmer Logging out..")
+    window.location.href = "signin.html";
+  }

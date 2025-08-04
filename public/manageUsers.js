@@ -63,10 +63,60 @@ async function addUser() {
   }
 }
 
-function editUser(id) {
-  alert("Edit logic to be implemented for User ID: " + id);
-  // You can redirect to an edit page or show a modal here
+async function editUser(id) {
+  try {
+    const res = await fetch(`${API_URL}/${id}`);
+    if (!res.ok) throw new Error("Failed to fetch user");
+
+    const user = await res.json();
+
+    // Fill modal with user data
+    document.getElementById("editUserId").value = user.user_id;
+    document.getElementById("editName").value = user.name;
+    document.getElementById("editEmail").value = user.email;
+    document.getElementById("editPhone").value = user.phone || "";
+    document.getElementById("editLocation").value = user.location || "";
+    document.getElementById("editRole").value = user.role;
+
+    // Show modal
+    const modal = new bootstrap.Modal(document.getElementById("editUserModal"));
+    modal.show();
+
+  } catch (err) {
+    console.error("Edit error:", err);
+    alert("Could not load user for editing.");
+  }
 }
+
+async function saveEdit() {
+  const user_id = document.getElementById("editUserId").value;
+  const name = document.getElementById("editName").value.trim();
+  const email = document.getElementById("editEmail").value.trim();
+  const phone = document.getElementById("editPhone").value.trim();
+  const location = document.getElementById("editLocation").value.trim();
+  const role = document.getElementById("editRole").value;
+
+  if (!name || !email) return alert("Name and email are required.");
+
+  try {
+    const res = await fetch(`${API_URL}/${user_id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, phone, location, role })
+    });
+
+    if (res.ok) {
+      alert("✅ User updated.");
+      fetchUsers();
+      bootstrap.Modal.getInstance(document.getElementById("editUserModal")).hide();
+    } else {
+      alert("Update failed.");
+    }
+  } catch (err) {
+    console.error("Save error:", err);
+  }
+}
+
 
 async function deleteUser(id) {
   if (!confirm("Are you sure you want to delete this user?")) return;

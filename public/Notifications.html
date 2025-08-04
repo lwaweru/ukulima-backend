@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Farmer Notifications | Ukulima Market</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+    }
+
+    .navbar {
+      background: #28a745;
+      color: white;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar h1 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    .navbar .actions {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar .btn {
+      margin-left: 1rem;
+      background: white;
+      color: #28a745;
+      border: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .notification-icon {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.5rem;
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: red;
+      color: white;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 50%;
+    }
+
+    .container {
+      padding: 1rem;
+    }
+
+    .notification {
+      background: white;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      position: relative;
+    }
+
+    .notification time {
+      font-size: 0.85rem;
+      color: #777;
+    }
+
+    .delete-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .delete-btn:hover {
+      background: #b02a37;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <h1>Notifications</h1>
+    <div class="actions">
+      <div class="notification-icon" onclick="loadNotifications()">
+        🔔<span id="notifBadge" class="notification-badge" style="display: none;">0</span>
+      </div>
+      <button class="btn" onclick="goToDashboard()">Back to Dashboard</button>
+      <button class="btn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="notificationList">
+      <p>Loading notifications...</p>
+    </div>
+  </div>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem("user"));
+    const API = "http://localhost:3000/api/farmer-notifications";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!user || user.role !== "farmer") {
+        alert("Access denied. Only farmers can view notifications.");
+        window.location.href = "signin.html";
+        return;
+      }
+
+      loadUnreadBadge();
+      loadNotifications();
+    });
+
+    function loadUnreadBadge() {
+      fetch(`${API}/${user.user_id}/unread-count`)
+        .then(res => res.json())
+        .then(data => {
+          const badge = document.getElementById("notifBadge");
+          if (data.count > 0) {
+            badge.textContent = data.count;
+            badge.style.display = "inline-block";
+          } else {
+            badge.style.display = "none";
+          }
+        })
+        .catch(err => console.error("Unread badge error:", err));
+    }
+
+    function loadNotifications() {
+      fetch(`${API}/${user.user_id}`)
+        .then(res => res.json())
+        .then(data => {
+          const container = document.getElementById("notificationList");
+          container.innerHTML = "";
+
+          if (data.length === 0) {
+            container.innerHTML = "<p>No notifications yet.</p>";
+            document.getElementById("notifBadge").style.display = "none";
+            return;
+          }
+
+          data.reverse().forEach(n => {
+            const div = document.createElement("div");
+            div.className = "notification";
+            div.innerHTML = `
+              <p>${n.message}</p>
+              <time>${new Date(n.created_at).toLocaleString()}</time>
+              <button class="delete-btn" onclick="deleteNotification(${n.notification_id})">Delete</button>
+            `;
+            container.appendChild(div);
+
+            // Mark as read if not already
+            if (!n.read) markAsRead(n.notification_id);
+          });
+
+          loadUnreadBadge(); // Update after loading
+        })
+        .catch(err => {
+          console.error("Error loading notifications:", err);
+        });
+    }
+
+    function deleteNotification(notificationId) {
+      if (!confirm("Are you sure you want to delete this notification?")) return;
+
+      fetch(`${API}/${notificationId}`, {
+        method: "DELETE"
+      })
+      .then(res => res.json())
+      .then(data => {
+        alert(data.message);
+        loadNotifications();
+      })
+      .catch(err => {
+        console.error("Delete error:", err);
+        alert("Failed to delete notification.");
+      });
+    }
+
+    function markAsRead(notificationId) {
+      fetch(`${API}/${notificationId}/read`, {
+        method: "PUT"
+      })
+      .catch(err => console.error("Read error:", err));
+    }
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = "signin.html";
+    }
+
+    function goToDashboard() {
+      window.location.href = "farmer.html";
+    }
+  </script>
+
+</body>
+</html>

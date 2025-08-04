@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
   <title>Ukulima Market</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -46,6 +46,49 @@
       color: #f57f17;
       margin-right: 6px;
     }
+    .sidebar {
+      height: 100vh;
+      position: fixed;
+      top: 56px;
+      left: 0;
+      width: 250px;
+      background-color: #fff8e1;
+      border-right: 1px solid #ddd;
+      padding-top: 1rem;
+      overflow-y: auto;
+    }
+    .sidebar h6 {
+      padding-left: 1rem;
+      font-weight: bold;
+      color: #f57f17;
+    }
+    .sidebar ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    .sidebar ul li {
+      padding: 12px 20px;
+      margin: 6px 12px;
+      border-radius: 12px;
+      background-color: #fff3e0;
+      color: #333;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .sidebar ul li:hover {
+      background-color: #ffe082;
+    }
+    .main-content {
+      margin-left: 270px;
+      padding: 1rem;
+    }
+    .table td .btn {
+      padding: 4px 10px;
+    }
   </style>
 </head>
 <body>
@@ -55,60 +98,41 @@
     <button class="btn btn-logout" onclick="logout()"><i class="fa fa-sign-out-alt"></i> Logout</button>
   </nav>
 
-  <!-- 🔸 Search Bar -->
-<div class="container mt-4">
-  <div class="input-group mb-3">
-    <input type="text" id="searchInput" class="form-control" placeholder="Search by name or category...">
-    <button class="btn btn-primary" type="button" id="searchButton"><i class="fa fa-search"></i> Search</button>
+  <!-- 🔸 Sidebar -->
+  <div class="sidebar">
+    <h6>Categories</h6>
+    <ul id="categorySidebar">
+      <li data-id="1"><i class="fa fa-wheat-awn"></i> Grains</li>
+      <li data-id="2"><i class="fa fa-apple-alt"></i> Fruits & Vegetables</li>
+      <li data-id="3"><i class="fa fa-cubes"></i> Honey & Beekeeping</li>
+      <li data-id="4"><i class="fa fa-cow"></i> Livestock</li>
+      <li data-id="5"><i class="fa fa-cheese"></i> Dairy Products</li>
+      <li data-id="6"><i class="fa fa-leaf"></i> Herbs & Medicinal</li>
+      <li data-id="7"><i class="fa fa-fish"></i> Fishery</li>
+      <li data-id="8"><i class="fa fa-drumstick-bite"></i> Poultry</li>
+      <li data-id="9"><i class="fa fa-seedling"></i> Legumes</li>
+      <li data-id="10"><i class="fa fa-pepper-hot"></i> Spices</li>
+      <li data-id="11"><i class="fa fa-egg"></i> Eggs</li>
+      <li data-id="12"><i class="fa fa-nut"></i> Nuts & Seeds</li>
+      <li data-id="13"><i class="fa fa-spa"></i> Flowers & Ornamentals</li>
+      <li data-id="14"><i class="fa fa-bread-slice"></i> Tubers</li>
+      <li data-id="15"><i class="fa fa-mug-hot"></i> Tea and Beverages</li>
+    </ul>
   </div>
-</div>
 
-  <!-- 🔸 Product Listing -->
-  <div class="container mt-4">
-    <div class="row" id="productList">
-      <!-- Products dynamically inserted here -->
+  <!-- 🔸 Main Content -->
+  <div class="main-content">
+    <!-- 🔍 Search -->
+    <div class="input-group mb-3">
+      <input type="text" id="searchInput" class="form-control" placeholder="Search by name or category...">
+      <button class="btn btn-primary" id="searchButton"><i class="fa fa-search"></i> Search</button>
     </div>
-  </div>
 
-  <!-- 🔸 Order Modal -->
-  <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <form id="orderForm">
-          <div class="modal-header">
-            <h5 class="modal-title" id="orderModalLabel">Order Produce</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <input type="hidden" id="produceId" />
-            <div class="mb-3">
-              <label for="modalProduceName" class="form-label">Produce</label>
-              <input type="text" class="form-control" id="modalProduceName" disabled />
-            </div>
-            <div class="mb-3">
-              <label for="modalUnitPrice" class="form-label">Price per Unit</label>
-              <input type="text" class="form-control" id="modalUnitPrice" disabled />
-            </div>
-            <div class="mb-3">
-              <label for="orderQuantity" class="form-label">Quantity</label>
-              <input type="number" class="form-control" id="orderQuantity" min="1" required />
-            </div>
-            <div class="mb-3">
-              <label for="totalPrice" class="form-label">Total Price</label>
-              <input type="text" class="form-control" id="totalPrice" disabled />
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="submit" class="btn btn-success w-100">Confirm Order</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
+    <!-- 🛒 Products -->
+    <div class="row" id="productList"></div>
 
-  <!-- 🔸 Order History & Invoices -->
-  <div class="container mt-5">
-    <h4>Your Orders</h4>
+    <!-- 📦 Orders -->
+    <h4 class="mt-5">Your Orders</h4>
     <table class="table table-bordered">
       <thead>
         <tr>
@@ -119,13 +143,86 @@
           <th>Actions</th>
         </tr>
       </thead>
-      <tbody id="orderHistoryList">
-        <!-- Invoice alerts and orders inserted here -->
+      <tbody id="orderHistoryList"></tbody>
+    </table>
+
+    <!-- 🔔 Notifications -->
+    <h4 class="mt-5">Your Notifications</h4>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Message</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="customerNotifications">
+        <!-- JS will populate -->
       </tbody>
     </table>
   </div>
 
-  <!-- 🔸 Scripts -->
+  <!-- 📦 Order Modal -->
+  <div class="modal fade" id="orderModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="orderForm">
+          <div class="modal-header">
+            <h5 class="modal-title">Order Produce</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="produceId" />
+            <div class="mb-3">
+              <label class="form-label">Produce</label>
+              <input type="text" id="modalProduceName" class="form-control" disabled />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Price per Unit</label>
+              <input type="text" id="modalUnitPrice" class="form-control" disabled />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Quantity</label>
+              <input type="number" id="orderQuantity" class="form-control" min="1" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Total Price</label>
+              <input type="text" id="totalPrice" class="form-control" disabled />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success w-100">Confirm Order</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔔 Floating Notification Icon -->
+  <div class="container mt-4 text-end">
+    <button class="btn btn-outline-warning position-relative" onclick="showNotifications()">
+      <i class="fa fa-bell"></i> Notifications
+      <span id="notifBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: none;">0</span>
+    </button>
+  </div>
+
+  <!-- 🔔 Notification Modal -->
+  <div class="modal fade" id="notifModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header bg-warning">
+          <h5 class="modal-title"><i class="fa fa-bell"></i> Your Notifications</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="notifBody">
+          <p class="text-muted">Loading...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script src="customerDashboard.js"></script>
 </body>

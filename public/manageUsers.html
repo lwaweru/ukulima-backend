@@ -41,7 +41,6 @@
     }
 
     .form-container {
-      
       background-color: #9db18f;
       background-size: cover;
       padding: 2rem;
@@ -219,6 +218,36 @@
     </div>
   </div>
 
+  <!-- Edit User Modal -->
+  <div class="modal fade" id="editUserModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title"><i class="fa fa-edit me-2"></i>Edit User</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="editUserId">
+          <input type="text" id="editName" class="form-control mb-2" placeholder="Full Name">
+          <input type="email" id="editEmail" class="form-control mb-2" placeholder="Email">
+          <input type="text" id="editPhone" class="form-control mb-2" placeholder="Phone">
+          <input type="text" id="editLocation" class="form-control mb-2" placeholder="Location">
+          <select id="editRole" class="form-select mb-2">
+            <option value="customer">Customer</option>
+            <option value="farmer">Farmer</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary" onclick="saveEdit()">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Required JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script src="manageUsers.js"></script>
   <script>
     function filterUsers() {

@@ -76,3 +76,8 @@ function deleteListing(produceId) {
       alert("❌ Error deleting listing.");
     });
 }
+function logout() {
+    localStorage.clear();
+    alert("✅Farmer Logging out..")
+    window.location.href = "signin.html";
+  }
